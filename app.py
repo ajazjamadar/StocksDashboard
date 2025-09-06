@@ -8,7 +8,7 @@ from sklearn.preprocessing import MinMaxScaler
 app = dash.Dash(__name__)
 server = app.server
 
-# Add CSS animations
+# Minimal black theme, no extra effects
 app.index_string = '''
 <!DOCTYPE html>
 <html>
@@ -17,207 +17,32 @@ app.index_string = '''
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <style>
-            /* Smooth scrolling for the entire page */
-            html {
-                scroll-behavior: smooth;
-            }
-            
             body {
-                scroll-behavior: smooth;
-                overflow-x: hidden;
+                background: #111;
+                color: #fff;
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 0;
             }
-            
-            /* Enhanced smooth animations */
-            @keyframes slideInFromTop {
-                0% {
-                    transform: translateY(-100px) scale(0.95);
-                    opacity: 0;
-                    filter: blur(10px);
-                }
-                100% {
-                    transform: translateY(0) scale(1);
-                    opacity: 1;
-                    filter: blur(0);
-                }
+            .card {
+                background: #222;
+                border-radius: 8px;
+                padding: 20px;
+                margin: 20px 0;
+                box-shadow: none;
+                border: 1px solid #333;
             }
-            
-            @keyframes slideInFromBottom {
-                0% {
-                    transform: translateY(100px) scale(0.95);
-                    opacity: 0;
-                    filter: blur(10px);
-                }
-                100% {
-                    transform: translateY(0) scale(1);
-                    opacity: 1;
-                    filter: blur(0);
-                }
-            }
-            
-            @keyframes slideInFromLeft {
-                0% {
-                    transform: translateX(-100px) scale(0.95);
-                    opacity: 0;
-                    filter: blur(10px);
-                }
-                100% {
-                    transform: translateX(0) scale(1);
-                    opacity: 1;
-                    filter: blur(0);
-                }
-            }
-            
-            @keyframes slideInFromRight {
-                0% {
-                    transform: translateX(100px) scale(0.95);
-                    opacity: 0;
-                    filter: blur(10px);
-                }
-                100% {
-                    transform: translateX(0) scale(1);
-                    opacity: 1;
-                    filter: blur(0);
-                }
-            }
-            
-            @keyframes slideInFromCenter {
-                0% {
-                    transform: scale(0.8) translateY(50px);
-                    opacity: 0;
-                    filter: blur(15px);
-                }
-                50% {
-                    transform: scale(0.95) translateY(25px);
-                    opacity: 0.7;
-                    filter: blur(5px);
-                }
-                100% {
-                    transform: scale(1) translateY(0);
-                    opacity: 1;
-                    filter: blur(0);
-                }
-            }
-            
-            @keyframes fadeIn {
-                0% {
-                    opacity: 0;
-                    transform: scale(0.98);
-                    filter: blur(8px);
-                }
-                100% {
-                    opacity: 1;
-                    transform: scale(1);
-                    filter: blur(0);
-                }
-            }
-            
-            /* Smooth hover effects */
-            .smooth-hover {
-                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            }
-            
-            .smooth-hover:hover {
-                transform: translateY(-5px) scale(1.02);
-                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-            }
-            
-            /* Enhanced glass effect with smooth transitions */
-            .glass-effect {
-                backdrop-filter: blur(25px);
-                transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-                will-change: transform, backdrop-filter, box-shadow;
-            }
-            
-            .glass-effect:hover {
-                backdrop-filter: blur(35px);
-                transform: translateY(-3px);
-                box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
-            }
-            
-            /* Smooth button interactions */
             button {
-                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-                will-change: transform, box-shadow, background-color;
-            }
-            
-            button:hover {
-                transform: translateY(-2px) scale(1.05);
-                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-            }
-            
-            button:active {
-                transform: translateY(0) scale(0.98);
-                transition: all 0.1s ease;
-            }
-            
-            /* Smooth chart transitions */
-            .js-plotly-plot {
-                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            }
-            
-            /* Enhanced page transitions */
-            .page-transition {
-                animation: pageSlideIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-            }
-            
-            @keyframes pageSlideIn {
-                0% {
-                    opacity: 0;
-                    transform: translateY(30px) scale(0.98);
-                    filter: blur(5px);
-                }
-                100% {
-                    opacity: 1;
-                    transform: translateY(0) scale(1);
-                    filter: blur(0);
-                }
-            }
-            
-            /* Smooth scrollbar */
-            ::-webkit-scrollbar {
-                width: 12px;
-            }
-            
-            ::-webkit-scrollbar-track {
-                background: rgba(255, 255, 255, 0.1);
+                background: #222;
+                color: #fff;
+                border: 1px solid #333;
                 border-radius: 6px;
+                padding: 10px 20px;
+                margin: 5px;
+                cursor: pointer;
             }
-            
-            ::-webkit-scrollbar-thumb {
-                background: rgba(0, 255, 136, 0.3);
-                border-radius: 6px;
-                transition: background 0.3s ease;
-            }
-            
-            ::-webkit-scrollbar-thumb:hover {
-                background: rgba(0, 255, 136, 0.5);
-            }
-            
-            /* Performance optimizations */
-            * {
-                backface-visibility: hidden;
-                -webkit-font-smoothing: antialiased;
-                -moz-osx-font-smoothing: grayscale;
-            }
-            
-            /* Smooth focus transitions */
-            *:focus {
+            button:active, button:focus {
                 outline: none;
-                transition: all 0.2s ease;
-            }
-            
-            /* Enhanced loading states */
-            .loading {
-                animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-            }
-            
-            @keyframes pulse {
-                0%, 100% {
-                    opacity: 1;
-                }
-                50% {
-                    opacity: 0.5;
-                }
             }
         </style>
     </head>
@@ -287,409 +112,198 @@ price_change_pct = (price_change / current_price) * 100
 def create_navigation():
     return html.Div([
         html.Div([
-            html.Button("Dashboard Overview", id="btn-overview", n_clicks=0, 
-                       style={'margin': '5px', 'padding': '10px 20px', 'borderRadius': '8px', 'border': '1px solid rgba(255, 255, 255, 0.2)', 'background': 'rgba(40, 40, 40, 0.8)', 'color': '#00ff88', 'cursor': 'pointer', 'backdropFilter': 'blur(15px)', 'transition': 'all 0.3s ease', 'transform': 'translateY(0px)', 'boxShadow': '0 4px 15px rgba(0, 0, 0, 0.2)'}),
-            html.Button("NSE-TATAGLOBAL Analysis", id="btn-nse", n_clicks=0,
-                       style={'margin': '5px', 'padding': '10px 20px', 'borderRadius': '8px', 'border': '1px solid rgba(255, 255, 255, 0.2)', 'background': 'rgba(30, 30, 30, 0.8)', 'color': '#cccccc', 'cursor': 'pointer', 'backdropFilter': 'blur(15px)', 'transition': 'all 0.3s ease', 'transform': 'translateY(0px)', 'boxShadow': '0 4px 15px rgba(0, 0, 0, 0.2)'}),
-            html.Button("Multi-Stock Analysis", id="btn-multi", n_clicks=0,
-                       style={'margin': '5px', 'padding': '10px 20px', 'borderRadius': '8px', 'border': '1px solid rgba(255, 255, 255, 0.2)', 'background': 'rgba(30, 30, 30, 0.8)', 'color': '#cccccc', 'cursor': 'pointer', 'backdropFilter': 'blur(15px)', 'transition': 'all 0.3s ease', 'transform': 'translateY(0px)', 'boxShadow': '0 4px 15px rgba(0, 0, 0, 0.2)'})
-        ], style={'textAlign': 'center', 'padding': '20px', 'background': 'rgba(25, 25, 25, 0.9)', 'borderRadius': '10px', 'border': '1px solid rgba(255, 255, 255, 0.1)', 'backdropFilter': 'blur(20px)', 'boxShadow': '0 8px 32px rgba(0, 0, 0, 0.3)', 
-        'animation': 'slideInFromTop 0.8s cubic-bezier(0.4, 0, 0.2, 1)'})
+            html.Button("Dashboard Overview", id="btn-overview", n_clicks=0),
+            html.Button("NSE-TATAGLOBAL Analysis", id="btn-nse", n_clicks=0),
+            html.Button("Multi-Stock Analysis", id="btn-multi", n_clicks=0)
+        ], style={'textAlign': 'center', 'padding': '20px', 'background': '#111', 'borderRadius': '8px'})
     ])
 
 # Dashboard Overview Page
 def create_overview_page():
     return html.Div([
         html.Div([
-            html.H1("Stock Price Prediction Dashboard", 
-                    style={
-                        'background': 'linear-gradient(135deg, #00ff88 0%, #00cc6a 100%)',
-                        'color': '#1a1a1a',
-                        'padding': '30px',
-                        'textAlign': 'center',
-                        'margin': '0',
-                        'fontSize': '2.5em',
-                        'fontWeight': '300',
-                        'textShadow': '2px 2px 4px rgba(0,0,0,0.3)',
-                        'borderRadius': '20px 20px 0 0'
-                    })
+            html.H1("Stock Price Prediction Dashboard", style={
+                'color': '#fff', 'padding': '30px', 'textAlign': 'center', 'margin': '0', 'fontSize': '2.5em', 'fontWeight': '300'
+            })
         ]),
-        
         html.Div([
             # Statistics Cards
             html.Div([
                 html.Div([
-                    html.Div([
-                        html.Div(f"${current_price:.2f}", 
-                                style={'fontSize': '2em', 'fontWeight': 'bold', 'color': '#00ff88', 'margin': '10px 0'}),
-                        html.Div("Current Price", 
-                                style={'color': '#cccccc', 'fontSize': '0.9em', 'textTransform': 'uppercase', 'letterSpacing': '1px'})
-                    ], style={
-                        'background': 'rgba(30, 30, 30, 0.9)',
-                        'borderRadius': '10px',
-                        'padding': '20px',
-                        'textAlign': 'center',
-                        'border': '1px solid rgba(255, 255, 255, 0.1)',
-                        'backdropFilter': 'blur(15px)',
-                        'boxShadow': '0 8px 25px rgba(0, 0, 0, 0.3)',
-                        'transition': 'all 0.3s ease',
-                        'animation': 'slideInFromLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1)'
-                    }),
-                    html.Div([
-                        html.Div(f"${predicted_price:.2f}", 
-                                style={'fontSize': '2em', 'fontWeight': 'bold', 'color': '#00ff88', 'margin': '10px 0'}),
-                        html.Div("Predicted Price", 
-                                style={'color': '#cccccc', 'fontSize': '0.9em', 'textTransform': 'uppercase', 'letterSpacing': '1px'})
-                    ], style={
-                        'background': 'rgba(30, 30, 30, 0.9)',
-                        'borderRadius': '10px',
-                        'padding': '20px',
-                        'textAlign': 'center',
-                        'border': '1px solid rgba(255, 255, 255, 0.1)',
-                        'backdropFilter': 'blur(15px)',
-                        'boxShadow': '0 8px 25px rgba(0, 0, 0, 0.3)',
-                        'transition': 'all 0.3s ease',
-                        'animation': 'slideInFromTop 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both'
-                    }),
-                    html.Div([
-                        html.Div(f"{price_change:+.2f}", 
-                                style={'fontSize': '2em', 'fontWeight': 'bold', 'color': '#00ff88' if price_change > 0 else '#ff4757', 'margin': '10px 0'}),
-                        html.Div("Price Change", 
-                                style={'color': '#cccccc', 'fontSize': '0.9em', 'textTransform': 'uppercase', 'letterSpacing': '1px'})
-                    ], style={
-                        'background': 'rgba(30, 30, 30, 0.9)',
-                        'borderRadius': '10px',
-                        'padding': '20px',
-                        'textAlign': 'center',
-                        'border': '1px solid rgba(255, 255, 255, 0.1)',
-                        'backdropFilter': 'blur(15px)',
-                        'boxShadow': '0 8px 25px rgba(0, 0, 0, 0.3)',
-                        'transition': 'all 0.3s ease',
-                        'animation': 'slideInFromRight 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both'
-                    }),
-                    html.Div([
-                        html.Div(f"{price_change_pct:+.2f}%", 
-                                style={'fontSize': '2em', 'fontWeight': 'bold', 'color': '#00ff88' if price_change_pct > 0 else '#ff4757', 'margin': '10px 0'}),
-                        html.Div("Change Percentage", 
-                                style={'color': '#5f6368', 'fontSize': '0.9em', 'textTransform': 'uppercase', 'letterSpacing': '1px'})
-                    ], style={
-                        'background': 'rgba(30, 30, 30, 0.9)',
-                        'borderRadius': '10px',
-                        'padding': '20px',
-                        'textAlign': 'center',
-                        'border': '1px solid rgba(255, 255, 255, 0.1)',
-                        'backdropFilter': 'blur(15px)',
-                        'boxShadow': '0 8px 25px rgba(0, 0, 0, 0.3)',
-                        'transition': 'all 0.3s ease',
-                        'animation': 'slideInFromBottom 0.6s ease-out 0.3s both'
-                    })
-                ], style={
-                    'display': 'grid',
-                    'gridTemplateColumns': 'repeat(auto-fit, minmax(200px, 1fr))',
-                    'gap': '20px',
-                    'margin': '20px 0'
-                })
-            ], style={
-                'background': 'rgba(25, 25, 25, 0.9)',
-                'borderRadius': '12px',
-                'padding': '20px',
-                'margin': '15px 0',
-                'border': '1px solid rgba(255, 255, 255, 0.1)',
-                'backdropFilter': 'blur(20px)',
-                'boxShadow': '0 12px 35px rgba(0, 0, 0, 0.3)',
-                'animation': 'fadeIn 0.8s ease-out'
-            }),
-
-            # Quick Summary Chart
-            html.Div([
-                html.H2("Market Performance Summary", 
-                        style={
-                            'color': '#ffffff',
-                            'fontSize': '1.8em',
-                            'fontWeight': '500',
-                            'margin': '20px 0',
-                            'textAlign': 'center'
-                        }),
+                    html.Div(f"${current_price:.2f}", style={'fontSize': '2em', 'fontWeight': 'bold', 'color': '#00ff88', 'margin': '10px 0'}),
+                    html.Div("Current Price", style={'color': '#fff', 'fontSize': '0.9em', 'textTransform': 'uppercase', 'letterSpacing': '1px'})
+                ], className='card'),
                 html.Div([
-                    dcc.Graph(
-                        id="summary-chart",
-                        figure={
-                            "data": [
-                                go.Scatter(
-                                    x=train_data.index,
-                                    y=train_data["Close"],
-                                    mode='lines',
-                                    name='Training Data',
-                                    line=dict(color='#00ff88', width=3),
-                                    fill='tonexty',
-                                    fillcolor='rgba(0, 255, 136, 0.1)'
-                                ),
-                                go.Scatter(
-                                    x=valid_data.index,
-                                    y=valid_data["Close"],
-                                    mode='lines',
-                                    name='Validation Data',
-                                    line=dict(color='#00cc6a', width=3),
-                                    fill='tonexty',
-                                    fillcolor='rgba(0, 204, 106, 0.1)'
-                                )
-                            ],
-                            "layout": go.Layout(
-                                title='',
-                                xaxis={'title': 'Date', 'gridcolor': '#e0e0e0', 'color': '#333333'},
-                                yaxis={'title': 'Closing Price ($)', 'gridcolor': '#e0e0e0', 'color': '#333333'},
-                                hovermode='x unified',
-                                plot_bgcolor='rgba(0,0,0,0)',
-                                paper_bgcolor='rgba(0,0,0,0)',
-                                font=dict(color='#333333'),
-                                margin=dict(l=50, r=50, t=30, b=50)
-                            )
-                        }
-                    )
-                ], style={
-                    'background': 'rgba(30, 30, 30, 0.9)',
-                    'borderRadius': '12px',
-                    'padding': '20px',
-                    'margin': '15px 0',
-                    'border': '1px solid rgba(255, 255, 255, 0.1)',
-                    'backdropFilter': 'blur(15px)',
-                    'boxShadow': '0 8px 25px rgba(0, 0, 0, 0.3)',
-                    'animation': 'slideInFromBottom 0.7s ease-out 0.2s both'
-                })
+                    html.Div(f"${predicted_price:.2f}", style={'fontSize': '2em', 'fontWeight': 'bold', 'color': '#00ff88', 'margin': '10px 0'}),
+                    html.Div("Predicted Price", style={'color': '#fff', 'fontSize': '0.9em', 'textTransform': 'uppercase', 'letterSpacing': '1px'})
+                ], className='card'),
+                html.Div([
+                    html.Div(f"{price_change:+.2f}", style={'fontSize': '2em', 'fontWeight': 'bold', 'color': '#00ff88' if price_change > 0 else '#ff4757', 'margin': '10px 0'}),
+                    html.Div("Price Change", style={'color': '#fff', 'fontSize': '0.9em', 'textTransform': 'uppercase', 'letterSpacing': '1px'})
+                ], className='card'),
+                html.Div([
+                    html.Div(f"{price_change_pct:+.2f}%", style={'fontSize': '2em', 'fontWeight': 'bold', 'color': '#00ff88' if price_change_pct > 0 else '#ff4757', 'margin': '10px 0'}),
+                    html.Div("Change Percentage", style={'color': '#fff', 'fontSize': '0.9em', 'textTransform': 'uppercase', 'letterSpacing': '1px'})
+                ], className='card')
             ], style={
-                'background': 'rgba(25, 25, 25, 0.9)',
-                'borderRadius': '15px',
-                'padding': '25px',
-                'margin': '15px 0',
-                'border': '1px solid rgba(255, 255, 255, 0.1)',
-                'backdropFilter': 'blur(20px)',
-                'boxShadow': '0 15px 40px rgba(0, 0, 0, 0.3)',
-                'animation': 'fadeIn 1s ease-out 0.3s both'
+                'display': 'grid', 'gridTemplateColumns': 'repeat(auto-fit, minmax(200px, 1fr))', 'gap': '20px', 'margin': '20px 0'
             })
-        ], style={
-            'background': '#1a1a1a',
-            'padding': '20px'
-        })
-    ])
+        ], className='card'),
+        html.Div([
+            html.H2("Market Performance Summary", style={
+                'color': '#fff', 'fontSize': '1.8em', 'fontWeight': '500', 'margin': '20px 0', 'textAlign': 'center'
+            }),
+            dcc.Graph(
+                id="summary-chart",
+                figure={
+                    "data": [
+                        go.Scatter(
+                            x=train_data.index,
+                            y=train_data["Close"],
+                            mode='lines',
+                            name='Training Data',
+                            line=dict(color='#00ff88', width=3),
+                            fill='tonexty',
+                            fillcolor='rgba(0, 255, 136, 0.1)'
+                        ),
+                        go.Scatter(
+                            x=valid_data.index,
+                            y=valid_data["Close"],
+                            mode='lines',
+                            name='Validation Data',
+                            line=dict(color='#00cc6a', width=3),
+                            fill='tonexty',
+                            fillcolor='rgba(0, 204, 106, 0.1)'
+                        )
+                    ],
+                    "layout": go.Layout(
+                        title='',
+                        xaxis={'title': 'Date', 'gridcolor': '#333', 'color': '#fff'},
+                        yaxis={'title': 'Closing Price ($)', 'gridcolor': '#333', 'color': '#fff'},
+                        hovermode='x unified',
+                        plot_bgcolor='#111',
+                        paper_bgcolor='#111',
+                        font=dict(color='#fff'),
+                        margin=dict(l=50, r=50, t=30, b=50)
+                    )
+                }
+            )
+        ], className='card')
+    ], style={'background': '#111', 'padding': '20px'})
 
 # NSE-TATAGLOBAL Analysis Page
 def create_nse_analysis_page():
     return html.Div([
         html.Div([
-            html.H1("NSE-TATAGLOBAL Stock Analysis", 
-                    style={
-                        'background': 'linear-gradient(135deg, #00ff88 0%, #00cc6a 100%)',
-                        'color': '#1a1a1a',
-                        'padding': '30px',
-                        'textAlign': 'center',
-                        'margin': '0',
-                        'fontSize': '2.5em',
-                        'fontWeight': '300',
-                        'textShadow': '2px 2px 4px rgba(0,0,0,0.3)',
-                        'borderRadius': '20px 20px 0 0'
-                    })
+            html.H1("NSE-TATAGLOBAL Stock Analysis", style={
+                'color': '#fff', 'padding': '30px', 'textAlign': 'center', 'margin': '0', 'fontSize': '2.5em', 'fontWeight': '300'
+            })
         ]),
-        
         html.Div([
-            # Training vs Validation Analysis
             html.Div([
-                html.H2("Training Data vs Validation Data Comparison", 
-                        style={
-                            'color': '#ffffff',
-                            'fontSize': '1.8em',
-                            'fontWeight': '500',
-                            'margin': '20px 0',
-                            'textAlign': 'center'
-                        }),
-                html.Div([
-                    dcc.Graph(
-                        id="training-validation-chart",
-                        figure={
-                            "data": [
-                                go.Scatter(
-                                    x=train_data.index,
-                                    y=train_data["Close"],
-                                    mode='lines',
-                                    name='Training Data',
-                                    line=dict(color='#00ff88', width=3),
-                                    fill='tonexty',
-                                    fillcolor='rgba(0, 255, 136, 0.1)'
-                                ),
-                                go.Scatter(
-                                    x=valid_data.index,
-                                    y=valid_data["Close"],
-                                    mode='lines',
-                                    name='Validation Data',
-                                    line=dict(color='#00cc6a', width=3),
-                                    fill='tonexty',
-                                    fillcolor='rgba(0, 204, 106, 0.1)'
-                                )
-                            ],
-                            "layout": go.Layout(
-                                title='',
-                                xaxis={'title': 'Date', 'gridcolor': '#e0e0e0', 'color': '#333333'},
-                                yaxis={'title': 'Closing Price ($)', 'gridcolor': '#e0e0e0', 'color': '#333333'},
-                                hovermode='x unified',
-                                plot_bgcolor='rgba(0,0,0,0)',
-                                paper_bgcolor='rgba(0,0,0,0)',
-                                font=dict(color='#333333'),
-                                margin=dict(l=50, r=50, t=30, b=50)
-                            )
-                        }
-                    )
-                ], style={
-                    'background': 'rgba(30, 30, 30, 0.9)',
-                    'borderRadius': '12px',
-                    'padding': '20px',
-                    'margin': '15px 0',
-                    'border': '1px solid rgba(255, 255, 255, 0.1)',
-                    'backdropFilter': 'blur(15px)',
-                    'boxShadow': '0 8px 25px rgba(0, 0, 0, 0.3)',
-                    'animation': 'slideInFromLeft 0.6s ease-out'
+                html.H2("Training Data vs Validation Data Comparison", style={
+                    'color': '#fff', 'fontSize': '1.8em', 'fontWeight': '500', 'margin': '20px 0', 'textAlign': 'center'
                 }),
-                
-                # Prediction Analysis
-                html.H2("Prediction Accuracy Analysis", 
-                        style={
-                            'color': '#ffffff',
-                            'fontSize': '1.8em',
-                            'fontWeight': '500',
-                            'margin': '20px 0',
-                            'textAlign': 'center',
-                            'animation': 'fadeIn 0.8s ease-out 0.2s both'
-                        }),
-                html.Div([
-                    dcc.Graph(
-                        id="prediction-accuracy-chart",
-                        figure={
-                            "data": [
-                                go.Scatter(
-                                    x=valid_data.index,
-                                    y=valid_data["Close"],
-                                    mode='lines',
-                                    name='Actual Values',
-                                    line=dict(color='#00ff88', width=3)
-                                ),
-                                go.Scatter(
-                                    x=valid_data.index,
-                                    y=valid_data["Predictions"],
-                                    mode='lines',
-                                    name='Predicted Values',
-                                    line=dict(color='#ff4757', width=3, dash='dash')
-                                )
-                            ],
-                            "layout": go.Layout(
-                                title='',
-                                xaxis={'title': 'Date', 'gridcolor': '#e0e0e0', 'color': '#333333'},
-                                yaxis={'title': 'Closing Price ($)', 'gridcolor': '#e0e0e0', 'color': '#333333'},
-                                hovermode='x unified',
-                                plot_bgcolor='rgba(0,0,0,0)',
-                                paper_bgcolor='rgba(0,0,0,0)',
-                                font=dict(color='#333333'),
-                                margin=dict(l=50, r=50, t=30, b=50)
+                dcc.Graph(
+                    id="training-validation-chart",
+                    figure={
+                        "data": [
+                            go.Scatter(
+                                x=train_data.index,
+                                y=train_data["Close"],
+                                mode='lines',
+                                name='Training Data',
+                                line=dict(color='#00ff88', width=3),
+                                fill='tonexty',
+                                fillcolor='rgba(0, 255, 136, 0.1)'
+                            ),
+                            go.Scatter(
+                                x=valid_data.index,
+                                y=valid_data["Close"],
+                                mode='lines',
+                                name='Validation Data',
+                                line=dict(color='#00cc6a', width=3),
+                                fill='tonexty',
+                                fillcolor='rgba(0, 204, 106, 0.1)'
                             )
-                        }
-                    )
-                ], style={
-                    'background': 'rgba(30, 30, 30, 0.9)',
-                    'borderRadius': '12px',
-                    'padding': '20px',
-                    'margin': '15px 0',
-                    'border': '1px solid rgba(255, 255, 255, 0.1)',
-                    'backdropFilter': 'blur(15px)',
-                    'boxShadow': '0 8px 25px rgba(0, 0, 0, 0.3)',
-                    'animation': 'slideInFromRight 0.6s ease-out 0.3s both'
+                        ],
+                        "layout": go.Layout(
+                            title='',
+                            xaxis={'title': 'Date', 'gridcolor': '#333', 'color': '#fff'},
+                            yaxis={'title': 'Closing Price ($)', 'gridcolor': '#333', 'color': '#fff'},
+                            hovermode='x unified',
+                            plot_bgcolor='#111',
+                            paper_bgcolor='#111',
+                            font=dict(color='#fff'),
+                            margin=dict(l=50, r=50, t=30, b=50)
+                        )
+                    }
+                )
+            ], className='card'),
+            html.Div([
+                html.H2("Prediction Accuracy Analysis", style={
+                    'color': '#fff', 'fontSize': '1.8em', 'fontWeight': '500', 'margin': '20px 0', 'textAlign': 'center'
                 }),
-
-                # Performance Metrics
-                html.H2("Performance Metrics", 
-                        style={
-                            'color': '#ffffff',
-                            'fontSize': '1.8em',
-                            'fontWeight': '500',
-                            'margin': '20px 0',
-                            'textAlign': 'center',
-                            'animation': 'fadeIn 0.8s ease-out 0.4s both'
-                        }),
+                dcc.Graph(
+                    id="prediction-accuracy-chart",
+                    figure={
+                        "data": [
+                            go.Scatter(
+                                x=valid_data.index,
+                                y=valid_data["Close"],
+                                mode='lines',
+                                name='Actual Values',
+                                line=dict(color='#00ff88', width=3)
+                            ),
+                            go.Scatter(
+                                x=valid_data.index,
+                                y=valid_data["Predictions"],
+                                mode='lines',
+                                name='Predicted Values',
+                                line=dict(color='#ff4757', width=3, dash='dash')
+                            )
+                        ],
+                        "layout": go.Layout(
+                            title='',
+                            xaxis={'title': 'Date', 'gridcolor': '#333', 'color': '#fff'},
+                            yaxis={'title': 'Closing Price ($)', 'gridcolor': '#333', 'color': '#fff'},
+                            hovermode='x unified',
+                            plot_bgcolor='#111',
+                            paper_bgcolor='#111',
+                            font=dict(color='#fff'),
+                            margin=dict(l=50, r=50, t=30, b=50)
+                        )
+                    }
+                )
+            ], className='card'),
+            html.Div([
+                html.H2("Performance Metrics", style={
+                    'color': '#fff', 'fontSize': '1.8em', 'fontWeight': '500', 'margin': '20px 0', 'textAlign': 'center'
+                }),
                 html.Div([
                     html.Div([
-                        html.Div([
-                            html.Div(f"{abs(price_change):.2f}", 
-                                    style={'fontSize': '2em', 'fontWeight': 'bold', 'color': '#00ff88', 'margin': '10px 0'}),
-                            html.Div("Mean Absolute Error", 
-                                    style={'color': '#cccccc', 'fontSize': '0.9em', 'textTransform': 'uppercase', 'letterSpacing': '1px'})
-                        ], style={
-                            'background': 'rgba(30, 30, 30, 0.9)',
-                            'borderRadius': '10px',
-                            'padding': '20px',
-                            'textAlign': 'center',
-                            'border': '1px solid rgba(255, 255, 255, 0.1)',
-                            'backdropFilter': 'blur(15px)',
-                            'boxShadow': '0 8px 25px rgba(0, 0, 0, 0.3)',
-                            'animation': 'slideInFromLeft 0.6s ease-out 0.5s both'
-                        }),
-                        html.Div([
-                            html.Div(f"{abs(price_change_pct):.2f}%", 
-                                    style={'fontSize': '2em', 'fontWeight': 'bold', 'color': '#00ff88', 'margin': '10px 0'}),
-                            html.Div("Mean Percentage Error", 
-                                    style={'color': '#cccccc', 'fontSize': '0.9em', 'textTransform': 'uppercase', 'letterSpacing': '1px'})
-                        ], style={
-                            'background': 'rgba(30, 30, 30, 0.9)',
-                            'borderRadius': '10px',
-                            'padding': '20px',
-                            'textAlign': 'center',
-                            'border': '1px solid rgba(255, 255, 255, 0.1)',
-                            'backdropFilter': 'blur(15px)',
-                            'boxShadow': '0 8px 25px rgba(0, 0, 0, 0.3)',
-                            'animation': 'slideInFromRight 0.6s ease-out 0.6s both'
-                        })
-                    ], style={
-                        'display': 'grid',
-                        'gridTemplateColumns': 'repeat(auto-fit, minmax(200px, 1fr))',
-                        'gap': '20px',
-                        'margin': '20px 0'
-                    })
+                        html.Div(f"{abs(price_change):.2f}", style={'fontSize': '2em', 'fontWeight': 'bold', 'color': '#00ff88', 'margin': '10px 0'}),
+                        html.Div("Mean Absolute Error", style={'color': '#fff', 'fontSize': '0.9em', 'textTransform': 'uppercase', 'letterSpacing': '1px'})
+                    ], className='card'),
+                    html.Div([
+                        html.Div(f"{abs(price_change_pct):.2f}%", style={'fontSize': '2em', 'fontWeight': 'bold', 'color': '#00ff88', 'margin': '10px 0'}),
+                        html.Div("Mean Percentage Error", style={'color': '#fff', 'fontSize': '0.9em', 'textTransform': 'uppercase', 'letterSpacing': '1px'})
+                    ], className='card')
                 ], style={
-                    'background': 'rgba(25, 25, 25, 0.9)',
-                    'borderRadius': '12px',
-                    'padding': '20px',
-                    'margin': '15px 0',
-                    'border': '1px solid rgba(255, 255, 255, 0.1)',
-                    'backdropFilter': 'blur(20px)',
-                    'boxShadow': '0 12px 35px rgba(0, 0, 0, 0.3)',
-                    'animation': 'fadeIn 0.8s ease-out 0.7s both'
+                    'display': 'grid', 'gridTemplateColumns': 'repeat(auto-fit, minmax(200px, 1fr))', 'gap': '20px', 'margin': '20px 0'
                 })
-            ], style={
-                'background': 'rgba(25, 25, 25, 0.9)',
-                'borderRadius': '15px',
-                'padding': '25px',
-                'margin': '15px 0',
-                'border': '1px solid rgba(255, 255, 255, 0.1)'
-            })
-        ], style={
-            'background': '#1a1a1a',
-            'padding': '20px'
-        })
+            ], className='card')
+        ], style={'background': '#111', 'padding': '20px'})
     ])
 
 # Multi-Stock Analysis Page
 def create_multi_stock_page():
     return html.Div([
         html.Div([
-            html.H1("Multi-Stock Market Analysis", 
-                    style={
-                        'background': 'linear-gradient(135deg, #00ff88 0%, #00cc6a 100%)',
-                        'color': '#1a1a1a',
-                        'padding': '30px',
-                        'textAlign': 'center',
-                        'margin': '0',
-                        'fontSize': '2.5em',
-                        'fontWeight': '300',
-                        'textShadow': '2px 2px 4px rgba(0,0,0,0.3)',
-                        'borderRadius': '20px 20px 0 0'
-                    })
+            html.H1("Multi-Stock Market Analysis", style={
+                'color': '#fff', 'padding': '30px', 'textAlign': 'center', 'margin': '0', 'fontSize': '2.5em', 'fontWeight': '300'
+            })
         ]),
-        
         html.Div([
             # Stock Price Comparison
             html.Div([
